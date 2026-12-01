@@ -200,7 +200,7 @@ body{
   <div class="header">
     <div class="flags">
       <button class="flagbtn flagbg" id="lang-bg" title="Български" aria-label="Български"></button>
-      <button class="flagbtn flagen" id="lang-en" title="English (coming soon)" aria-label="English"></button>
+      <button class="flagbtn flagen" id="lang-en" title="English" aria-label="English"></button>
 	  <button class="flagbtn flagit" id="lang-it" title="Italiano" aria-label="Italiano"></button>
 	  <button class="flagbtn flagtr" id="lang-tr" title="Türkçe" aria-label="Türkçe"></button>
 	  <button class="flagbtn flagru" id="lang-ru" title="Русский" aria-label="Русский"></button>
@@ -317,7 +317,9 @@ document.getElementById("lang-ru").onclick = () => { switchLanguage("ru"); };
 document.getElementById("lang-es").onclick = () => { switchLanguage("es"); };
 document.getElementById("lang-el").onclick = () => { switchLanguage("el"); };
 
-render();
+// ?lang=en (и др.) отваря менюто директно на този език; без параметър – български
+const urlLang = new URLSearchParams(location.search).get("lang");
+if (["en","it","tr","ru","es","el"].includes(urlLang)) { switchLanguage(urlLang); } else { render(); }
 </script>
 </body>
   </html>
